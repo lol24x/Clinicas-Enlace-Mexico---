@@ -1,0 +1,49 @@
+:root{--teal:#0E7C7B;--teal2:#0B5F5E;--deep:#0B3C49;--coral:#E2614B;--sand:#F4EDE4;--mint:#E3F2F1;--gris:#4A5A62;--linea:#D5E0E2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);font-family:Lato,Carlito,"Segoe UI",system-ui,sans-serif;color:var(--deep);font-size:15px}
+.barra{background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 28px;border-bottom:4px solid var(--coral)}
+.marca{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
+nav{display:flex;gap:6px}
+nav button{background:transparent;color:#fff;border:1px solid #4d7380;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer;min-height:40px}
+nav button.activo{background:var(--teal);border-color:var(--teal)}
+#quien{font-size:14px;display:flex;gap:10px;align-items:center}
+#quien button{background:transparent;color:#fff;border:1px solid #4d7380;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+.aviso{background:#FBE3DE;color:#8A2E1E;font-weight:700;font-size:13px;padding:6px 28px}
+main{max-width:1120px;margin:0 auto;padding:22px 20px 60px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:0 0 8px}
+p.sub{margin:0;color:var(--gris)}
+.card{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--gris)}
+input,select,textarea{font:inherit;font-size:15px;text-transform:none;letter-spacing:0;font-weight:400;color:var(--deep);border:1px solid #9FB4B8;border-radius:8px;padding:9px 10px;min-height:42px}
+textarea{min-height:64px;width:100%}
+.btn{font:inherit;font-weight:700;border:0;border-radius:8px;padding:10px 18px;min-height:42px;background:var(--teal);color:#fff;cursor:pointer}
+.btn:hover{background:var(--teal2)}
+.btn2{font:inherit;font-weight:700;border:1px solid #9FB4B8;border-radius:8px;padding:10px 18px;min-height:42px;background:#fff;color:var(--deep);cursor:pointer}
+.alerta{border-radius:10px;padding:12px 16px}
+.alerta.ok{background:var(--mint);border:1px solid var(--teal)}
+.alerta.warn{background:#FDF0DC;border:1px solid #F2A541}
+.alerta.err{background:#FBE3DE;border:2px solid var(--coral);color:#5c1d12}
+.pac{border:1px solid var(--linea);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.pac.sel{border:2px solid var(--teal);background:#F1F8F7}
+.pac b{font-size:17px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--gris);padding:8px;border-bottom:2px solid var(--linea)}
+td{padding:9px 8px;border-bottom:1px solid #E6EDEE;vertical-align:top}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px}
+.PROGRAMADA{background:#DCE8F6;color:#1F4E86}.LLEGO{background:#FDE9C8;color:#7A4A06}.EN_ATENCION{background:#CDE7E5;color:#0B5F5E}
+.FINALIZADA,.TRASLADADA{background:#E6E9EB;color:#3E4A50}.CANCELADA,.NO_ASISTIO{background:#FBE3DE;color:#8A2E1E}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.slot{font:inherit;text-align:left;background:#fff;border:1px solid #9FB4B8;border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--deep)}
+.slot:hover,.slot.sel{border:2px solid var(--teal);background:#F1F8F7}
+.slot strong{display:block;font-size:20px}
+.slot small{color:var(--gris)}
+.lado{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.destino{border:2px solid var(--teal)}
+.grande{font-size:26px;font-weight:900;color:var(--teal2)}
+.num{font-size:34px;font-weight:900}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi{background:var(--mint);border-radius:10px;padding:14px}
+.login{max-width:420px;margin:30px auto}
+.muted{color:var(--gris);font-size:13px}
