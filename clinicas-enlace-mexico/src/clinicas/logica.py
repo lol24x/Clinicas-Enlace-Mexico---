@@ -339,7 +339,9 @@ class Sistema:
         ci = c.execute("SELECT * FROM citas WHERE folio = ?", (folio,)).fetchone()
         if not ci or (u["clinica"] and ci["clinica"] != u["clinica"]):
             raise ErrorNegocio("ERR-001", "No tiene acceso a este recurso", 403)
-        return [dict(r) for r in c.execute("SELECT * FROM historial WHERE folio = ? ORDER BY id", (folio,))]
+        folios = [f for f in (folio, ci["cita_origen"], ci["cita_destino"]) if f]   # el traslado se ve en las dos citas
+        marcas = ",".join("?" * len(folios))
+        return [dict(r) for r in c.execute("SELECT * FROM historial WHERE folio IN (%s) ORDER BY id" % marcas, folios)]
 
     # ------------------------------------------------------------ Tarea 5: indicadores (RF-022, RN-010)
     def indicadores(self, u, desde=None, hasta=None):
