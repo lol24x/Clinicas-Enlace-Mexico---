@@ -1,0 +1,189 @@
+{
+  "fecha": "2026-11-29T02:25:09",
+  "python": "3.13.18",
+  "total": 20,
+  "aprobadas": 20,
+  "p95_busqueda_s": 0.0011,
+  "pruebas": [
+    {
+      "id": "CP005",
+      "prueba": "test_CP005_sin_traslape",
+      "entrada": "Dr. Pérez ocupado 10:00-10:30; cita a 10:15 y luego a 10:30.",
+      "salida_esperada": "ERR-006; la de 10:30 sí se crea.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.201
+    },
+    {
+      "id": "CP006",
+      "prueba": "test_CP006_fuera_de_disponibilidad",
+      "entrada": "Dr. Pérez atiende 9:00-14:00; cita 13:45 de 30 min.",
+      "salida_esperada": "ERR-005 y sin cita.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.166
+    },
+    {
+      "id": "CP007",
+      "prueba": "test_CP007_dos_recepciones_mismo_horario",
+      "entrada": "dos usuarios guardan a la vez la misma hora del mismo profesional.",
+      "salida_esperada": "una sola cita.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.2
+    },
+    {
+      "id": "CP001",
+      "prueba": "test_CP001_registrar_paciente_valido",
+      "entrada": "nombre, apellido, nacimiento y teléfono válidos en Clínica A.",
+      "salida_esperada": "paciente con ID único y origen A.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.166
+    },
+    {
+      "id": "CP002",
+      "prueba": "test_CP002_sin_telefono_no_guarda",
+      "entrada": "alta sin teléfono.",
+      "salida_esperada": "ERR-003 y cero pacientes nuevos.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.183
+    },
+    {
+      "id": "CP003",
+      "prueba": "test_CP003_curp_repetida_en_otra_clinica",
+      "entrada": "Clínica B registra una CURP que ya existe en Clínica A.",
+      "salida_esperada": "ERR-004 con el paciente existente.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.176
+    },
+    {
+      "id": "CP004",
+      "prueba": "test_CP004_posible_duplicado_y_decision",
+      "entrada": "mismo nombre (sin acentos) y fecha, sin CURP.",
+      "salida_esperada": "aviso; con «es otra persona» se crea y queda la decisión.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.246
+    },
+    {
+      "id": "CP010",
+      "prueba": "test_CP010_otra_clinica_no_ve_ni_traslada",
+      "entrada": "recepción de B intenta ver la agenda de A y trasladar una cita de A.",
+      "salida_esperada": "solo ve su clínica; ERR-001.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.189
+    },
+    {
+      "id": "CP011",
+      "prueba": "test_CP011_medico_no_crea_ni_traslada",
+      "entrada": "el médico intenta crear y trasladar citas.",
+      "salida_esperada": "ERR-001 en ambos.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.185
+    },
+    {
+      "id": "CP012",
+      "prueba": "test_CP012_solo_el_medico_asignado_atiende",
+      "entrada": "cita LLEGÓ del Dr. Pérez; la Dra. Ruiz intenta iniciarla.",
+      "salida_esperada": "ERR-001 y estado sin cambio.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.219
+    },
+    {
+      "id": "CP014",
+      "prueba": "test_CP014_coordinacion_solo_consulta",
+      "entrada": "coordinación intenta crear una cita.",
+      "salida_esperada": "ERR-001.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.178
+    },
+    {
+      "id": "CP017",
+      "prueba": "test_CP017_horarios_de_destino_sin_datos_de_pacientes",
+      "entrada": "recepción de A consulta horarios de B.",
+      "salida_esperada": "solo horarios libres, sin campos de pacientes ni citas ocupadas.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.167
+    },
+    {
+      "id": "REN001",
+      "prueba": "test_REN001_busqueda_con_5000_pacientes",
+      "entrada": "5 000 pacientes ficticios y 200 búsquedas.",
+      "salida_esperada": "percentil 95 ≤ 2 s (medido en la lógica, sin red).",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.338
+    },
+    {
+      "id": "CP013",
+      "prueba": "test_CP013_trasladada_no_registra_llegada",
+      "entrada": "cita TRASLADADA; recepción intenta marcar llegada en origen.",
+      "salida_esperada": "ERR-007 y estado sin cambio.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.192
+    },
+    {
+      "id": "CP015",
+      "prueba": "test_CP015_traslado_exitoso",
+      "entrada": "cita PROGRAMADA de A; horario libre 10:30 en B; motivo.",
+      "salida_esperada": "original TRASLADADA, destino PROGRAMADA, ligadas.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.199
+    },
+    {
+      "id": "CP016",
+      "prueba": "test_CP016_horario_ocupado_conserva_original",
+      "entrada": "otra recepción toma 10:30 de B justo antes de confirmar.",
+      "salida_esperada": "ERR-010, original PROGRAMADA, sin cita nueva, alternativas.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.21
+    },
+    {
+      "id": "CP016b",
+      "prueba": "test_CP016b_dos_traslados_simultaneos",
+      "entrada": "dos recepciones trasladan citas distintas al mismo horario de B a la vez.",
+      "salida_esperada": "solo una se guarda.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.226
+    },
+    {
+      "id": "CP018",
+      "prueba": "test_CP018_hora_local_de_destino",
+      "entrada": "B en UTC−5 y A en UTC−6; horario 10:30 en B.",
+      "salida_esperada": "equivalencia 09:30 en A.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.207
+    },
+    {
+      "id": "CP019",
+      "prueba": "test_CP019_y_CP020_llegada_en_destino_e_indicadores",
+      "entrada": "3 traslados; uno pasa por Llegó, En atención y Finalizada; otro queda en Llegó; otro sin llegada.",
+      "salida_esperada": "3 trasladadas, 2 con llegada.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.331
+    },
+    {
+      "id": "CP021",
+      "prueba": "test_CP021_sin_motivo_nada_cambia",
+      "entrada": "traslado con motivo de 2 caracteres.",
+      "salida_esperada": "ERR-003; cita original PROGRAMADA.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.18
+    }
+  ]
+}

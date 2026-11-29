@@ -1,0 +1,4 @@
+DEF-01 | 28/11 smoke test | hhmm sin cero a la izquierda: '9:00' vs '09:30' rompe el orden de la agenda | corregido con %02d
+DEF-02 | 29/11 recorrido E2E | el historial del traslado solo mostraba la cita original, no la de destino | corregido: el historial incluye las citas ligadas
+DEF-03 | 29/11 recorrido E2E | el momento del historial se veía en formato técnico UTC | corregido: fecha y hora local legibles
+DEF-04 | 29/11 pruebas automáticas | conexiones a SQLite sin cerrar (ResourceWarning): fuga de recursos en el servidor | corregido: cada operación cierra sus conexiones

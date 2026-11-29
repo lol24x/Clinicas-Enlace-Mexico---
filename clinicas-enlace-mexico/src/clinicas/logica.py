@@ -7,7 +7,9 @@ Cada función cita los requisitos del SRS 0.2 que implementa.
 import datetime as dt
 import json
 import os
+import functools
 import secrets
+import threading
 import unicodedata
 
 from . import db
@@ -46,8 +48,13 @@ class Sistema:
         self.ruta = ruta_db
         self.hoy = hoy or (lambda: dt.date.today())
 
+    _hilo = threading.local()
+
     def con(self):
-        return db.conectar(self.ruta)
+        """Conexión que se cierra al terminar la operación pública (corrige DEF-04)."""
+        c = db.conectar(self.ruta)
+        getattr(self._hilo, "abiertas", []).append(c)
+        return c
 
     # ------------------------------------------------------------ sesión (RF-001)
     def iniciar_sesion(self, usuario, password):
@@ -360,3 +367,26 @@ class Sistema:
             k = "%s → %s" % (f["origen"], f["destino"])
             por_clinica[k] = por_clinica.get(k, 0) + 1
         return {"citas_trasladadas": trasladadas, "con_llegada": con_llegada, "por_ruta": por_clinica}
+
+
+def _cerrar_al_final(fn):
+    @functools.wraps(fn)
+    def envoltura(self, *a, **k):
+        h = Sistema._hilo
+        externa = not hasattr(h, "abiertas")
+        if externa:
+            h.abiertas = []
+        try:
+            return fn(self, *a, **k)
+        finally:
+            if externa:
+                for c in h.abiertas:
+                    c.close()
+                del h.abiertas
+    return envoltura
+
+
+for _n in ("iniciar_sesion", "usuario_de_token", "cerrar_sesion", "perfil", "clinicas", "buscar_pacientes",
+           "registrar_paciente", "horarios_libres", "crear_cita", "trasladar", "agenda", "citas_de_paciente",
+           "profesionales", "cambiar_estado", "historial", "indicadores"):
+    setattr(Sistema, _n, _cerrar_al_final(getattr(Sistema, _n)))

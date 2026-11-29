@@ -126,7 +126,7 @@ def main():
     ruta_db = os.environ.get("CLINICAS_DB", os.path.join(AQUI, "clinicas_demo.sqlite3"))
     puerto = int(os.environ.get("PORT", "8000"))
     if "--conservar" not in sys.argv or not os.path.exists(ruta_db):
-        db.crear(ruta_db)                     # datos ficticios nuevos en cada arranque
+        db.crear(ruta_db).close()             # datos ficticios nuevos en cada arranque
     servidor = ThreadingHTTPServer(("127.0.0.1", puerto), crear_manejador(Sistema(ruta_db)))
     print("Clínicas Enlace México · prototipo funcional en http://localhost:%d (datos ficticios)" % puerto)
     servidor.serve_forever()
