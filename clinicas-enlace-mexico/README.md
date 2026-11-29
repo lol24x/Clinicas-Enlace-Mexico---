@@ -55,10 +55,15 @@ Scrum con sprints de dos semanas y una demostración a la cliente al final de ca
 └── tests/                            Pruebas CP-001 en adelante
 ```
 
+## Estado actual
+
+**Tercer parcial:** proceso principal funcional, el traslado de una cita entre clínicas, de la búsqueda del paciente a su llegada en destino. Cómo ejecutarlo: [`src/README.md`](src/README.md). Pruebas: 20 de 20 aprobadas ([`docs/pruebas/resultados.json`](docs/pruebas/resultados.json)).
+
 ## Documentos principales
 
 - [Segundo parcial: Descubrir y acordar](docs/502_A_4_segundo_parcial.pdf)
-- [SRS v0.1](docs/srs/SRS_v0.1.pdf)
+- [SRS v0.3](docs/srs/SRS_v0.3.pdf) · [v0.2](docs/srs/SRS_v0.2.pdf) · [v0.1](docs/srs/SRS_v0.1.pdf)
+- [Registro de cambio CAM-001](docs/minuta/Registro_CAM-001.pdf) · [Acta de revisión del proceso principal](docs/revisiones/Acta_revision_proceso_principal.pdf)
 - [Minuta de alcance aceptada](docs/minuta/minuta_alcance_v1.pdf) · [evidencia de aceptación](docs/evidencia-slack/08_FUE-012_aceptacion_minuta.png)
 - [Prototipos](docs/prototipos/) y [diagramas](docs/diagramas/)
 
