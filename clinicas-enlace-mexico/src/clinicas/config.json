@@ -1,0 +1,8 @@
+{
+  "duracion_minutos": {"PRIMERA_VEZ": 60, "SEGUIMIENTO": 30},
+  "paso_horarios_minutos": 30,
+  "motivo_min": 5,
+  "motivo_max": 200,
+  "sesion_minutos": 30,
+  "nota": "Valores ficticios configurables (CAL-004). Las duraciones reales dependen de PEN-001."
+}
