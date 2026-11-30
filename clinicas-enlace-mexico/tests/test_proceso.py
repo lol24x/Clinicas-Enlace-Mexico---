@@ -204,15 +204,22 @@ class Traslado(Base):
         self.error("ERR-003", self.s.trasladar, self.u("recepcion.a1"), "F-000001", "B", "PRO-B1", JUEVES, "10:30", "ok")
         self.assertEqual(self.estado("F-000001"), "PROGRAMADA")
 
-    def test_CP019_y_CP020_llegada_en_destino_e_indicadores(self):
+    def test_CP019_destino_ve_la_cita_y_registra_llegada(self):
+        """Entrada: cita F-000001 trasladada de Clínica A a Clínica B; recepción de B abre su agenda y registra la llegada. Salida: la cita aparece marcada con origen Clínica A y pasa a LLEGO."""
+        a, b = self.u("recepcion.a1"), self.u("recepcion.b2")
+        f1 = self.s.trasladar(a, "F-000001", "B", "PRO-B1", JUEVES, "10:30", "Ausencia del Dr. Pérez")["folio_destino"]
+        agenda_b = self.s.agenda(b, JUEVES)
+        self.assertEqual([x["origen_clinica"] for x in agenda_b if x["folio"] == f1], ["A"])
+        self.s.cambiar_estado(b, f1, "LLEGADA")
+        self.assertEqual(self.estado(f1), "LLEGO")
+
+    def test_CP020_una_sola_llegada_por_cita_en_el_reporte(self):
         """Entrada: 3 traslados; uno pasa por Llegó, En atención y Finalizada; otro queda en Llegó; otro sin llegada. Salida: 3 trasladadas, 2 con llegada."""
         a, b, c = self.u("recepcion.a1"), self.u("recepcion.b2"), self.u("recepcion.c1")
         f1 = self.s.trasladar(a, "F-000001", "B", "PRO-B1", JUEVES, "10:30", "Ausencia del Dr. Pérez")["folio_destino"]
         f2 = self.s.trasladar(a, "F-000004", "B", "PRO-B2", JUEVES, "14:00", "Ausencia del Dr. Pérez")["folio_destino"]
         cc = self.s.crear_cita(c, "P-000002", "PRO-C1", JUEVES, "09:00", "SEGUIMIENTO")["folio"]
         self.s.trasladar(c, cc, "B", "PRO-B1", JUEVES, "12:00", "Cambio solicitado por la paciente")
-        agenda_b = self.s.agenda(b, JUEVES)
-        self.assertEqual([x["origen_clinica"] for x in agenda_b if x["folio"] == f1], ["A"])     # CP-019
         self.s.cambiar_estado(b, f1, "LLEGADA")
         ruiz = self.u("dra.ruiz")
         self.s.cambiar_estado(ruiz, f1, "INICIAR")

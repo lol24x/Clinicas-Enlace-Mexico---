@@ -57,7 +57,7 @@ Scrum con sprints de dos semanas y una demostración a la cliente al final de ca
 
 ## Estado actual
 
-**Tercer parcial:** proceso principal funcional, el traslado de una cita entre clínicas, de la búsqueda del paciente a su llegada en destino. Cómo ejecutarlo: [`src/README.md`](src/README.md). Pruebas: 20 de 20 aprobadas ([`docs/pruebas/resultados.json`](docs/pruebas/resultados.json)).
+**Tercer parcial:** proceso principal funcional, el traslado de una cita entre clínicas, de la búsqueda del paciente a su llegada en destino. Cómo ejecutarlo: [`src/README.md`](src/README.md). Pruebas: 21 de 21 aprobadas ([`docs/pruebas/resultados.json`](docs/pruebas/resultados.json)).
 
 ## Documentos principales
 

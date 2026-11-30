@@ -1,9 +1,9 @@
 {
-  "fecha": "2026-11-29T02:25:09",
+  "fecha": "2026-11-30T00:06:19",
   "python": "3.13.18",
-  "total": 20,
-  "aprobadas": 20,
-  "p95_busqueda_s": 0.0011,
+  "total": 21,
+  "aprobadas": 21,
+  "p95_busqueda_s": 0.0007,
   "pruebas": [
     {
       "id": "CP005",
@@ -12,7 +12,7 @@
       "salida_esperada": "ERR-006; la de 10:30 sí se crea.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.201
+      "segundos": 0.165
     },
     {
       "id": "CP006",
@@ -21,7 +21,7 @@
       "salida_esperada": "ERR-005 y sin cita.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.166
+      "segundos": 0.157
     },
     {
       "id": "CP007",
@@ -30,7 +30,7 @@
       "salida_esperada": "una sola cita.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.2
+      "segundos": 0.155
     },
     {
       "id": "CP001",
@@ -39,7 +39,7 @@
       "salida_esperada": "paciente con ID único y origen A.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.166
+      "segundos": 0.141
     },
     {
       "id": "CP002",
@@ -48,7 +48,7 @@
       "salida_esperada": "ERR-003 y cero pacientes nuevos.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.183
+      "segundos": 0.211
     },
     {
       "id": "CP003",
@@ -57,7 +57,7 @@
       "salida_esperada": "ERR-004 con el paciente existente.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.176
+      "segundos": 0.197
     },
     {
       "id": "CP004",
@@ -66,7 +66,7 @@
       "salida_esperada": "aviso; con «es otra persona» se crea y queda la decisión.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.246
+      "segundos": 0.176
     },
     {
       "id": "CP010",
@@ -75,7 +75,7 @@
       "salida_esperada": "solo ve su clínica; ERR-001.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.189
+      "segundos": 0.16
     },
     {
       "id": "CP011",
@@ -84,7 +84,7 @@
       "salida_esperada": "ERR-001 en ambos.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.185
+      "segundos": 0.133
     },
     {
       "id": "CP012",
@@ -93,7 +93,7 @@
       "salida_esperada": "ERR-001 y estado sin cambio.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.219
+      "segundos": 0.184
     },
     {
       "id": "CP014",
@@ -102,7 +102,7 @@
       "salida_esperada": "ERR-001.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.178
+      "segundos": 0.124
     },
     {
       "id": "CP017",
@@ -111,7 +111,7 @@
       "salida_esperada": "solo horarios libres, sin campos de pacientes ni citas ocupadas.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.167
+      "segundos": 0.126
     },
     {
       "id": "REN001",
@@ -120,7 +120,7 @@
       "salida_esperada": "percentil 95 ≤ 2 s (medido en la lógica, sin red).",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.338
+      "segundos": 0.293
     },
     {
       "id": "CP013",
@@ -129,7 +129,7 @@
       "salida_esperada": "ERR-007 y estado sin cambio.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.192
+      "segundos": 0.17
     },
     {
       "id": "CP015",
@@ -138,7 +138,7 @@
       "salida_esperada": "original TRASLADADA, destino PROGRAMADA, ligadas.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.199
+      "segundos": 0.171
     },
     {
       "id": "CP016",
@@ -147,7 +147,7 @@
       "salida_esperada": "ERR-010, original PROGRAMADA, sin cita nueva, alternativas.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.21
+      "segundos": 0.179
     },
     {
       "id": "CP016b",
@@ -156,7 +156,7 @@
       "salida_esperada": "solo una se guarda.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.226
+      "segundos": 0.174
     },
     {
       "id": "CP018",
@@ -165,16 +165,25 @@
       "salida_esperada": "equivalencia 09:30 en A.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.207
+      "segundos": 0.148
     },
     {
       "id": "CP019",
-      "prueba": "test_CP019_y_CP020_llegada_en_destino_e_indicadores",
+      "prueba": "test_CP019_destino_ve_la_cita_y_registra_llegada",
+      "entrada": "cita F-000001 trasladada de Clínica A a Clínica B; recepción de B abre su agenda y registra la llegada.",
+      "salida_esperada": "la cita aparece marcada con origen Clínica A y pasa a LLEGO.",
+      "resultado": "Aprobada",
+      "detalle": "",
+      "segundos": 0.194
+    },
+    {
+      "id": "CP020",
+      "prueba": "test_CP020_una_sola_llegada_por_cita_en_el_reporte",
       "entrada": "3 traslados; uno pasa por Llegó, En atención y Finalizada; otro queda en Llegó; otro sin llegada.",
       "salida_esperada": "3 trasladadas, 2 con llegada.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.331
+      "segundos": 0.268
     },
     {
       "id": "CP021",
@@ -183,7 +192,7 @@
       "salida_esperada": "ERR-003; cita original PROGRAMADA.",
       "resultado": "Aprobada",
       "detalle": "",
-      "segundos": 0.18
+      "segundos": 0.151
     }
   ]
 }
