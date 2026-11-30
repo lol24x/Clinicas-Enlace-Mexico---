@@ -1,0 +1,117 @@
+{
+  "fecha_ejecucion": "29/11/2026 18:20",
+  "fecha_simulada": "2026-11-30",
+  "pruebas": [
+    {
+      "num": "1",
+      "nombre": "Mismo horario y traslado atómico",
+      "reglas": "RN-009 · ERR-010",
+      "casos": "CP-015, CP-016, CP-016b",
+      "aprobada": true,
+      "pasos": [
+        {
+          "entrada": "Recepción A (F-000001) y recepción C (F-000005) trasladan a la vez a Clínica B, Dra. Ruiz, 11:00.",
+          "esperado": "Solo una lo consigue; la otra recibe ERR-010 (horario ocupado).",
+          "observado": "F-000001: ERR-010; F-000005: guardado → F-000006. Citas activas a las 11:00 con la Dra. Ruiz: 1.",
+          "ok": true
+        },
+        {
+          "entrada": "Se revisa la cita de origen que no consiguió el horario (F-000001).",
+          "esperado": "Sigue Programada en su clínica de origen.",
+          "observado": "Estado de F-000001: PROGRAMADA.",
+          "ok": true
+        },
+        {
+          "entrada": "Recepción B toma las 10:30 de la Dra. Ruiz; enseguida recepción A confirma el traslado de F-000001 a esa hora.",
+          "esperado": "ERR-010; F-000001 sigue Programada; no se crea ninguna cita; se ofrecen otros horarios.",
+          "observado": "ERR-010; F-000001 PROGRAMADA; citas antes 5 y después 5; alternativas: 09:00, 10:00, 11:00, 11:30…",
+          "ok": true
+        },
+        {
+          "entrada": "Recepción A traslada F-000001 (jueves 10:00, Dr. Pérez) a Clínica B, Dra. Ruiz, 11:00.",
+          "esperado": "Origen queda Trasladada; se crea la cita de destino Programada.",
+          "observado": "F-000001: TRASLADADA; F-000005: PROGRAMADA.",
+          "ok": true
+        },
+        {
+          "entrada": "Se consultan los horarios libres del Dr. Pérez en Clínica A.",
+          "esperado": "Las 10:00 vuelven a estar libres.",
+          "observado": "10:00 del Dr. Pérez libre antes: False; después: True.",
+          "ok": true
+        },
+        {
+          "entrada": "Se consulta el historial de F-000001.",
+          "esperado": "El historial muestra las dos citas vinculadas.",
+          "observado": "Folios en el historial: F-000001, F-000005; la cita F-000005 indica como origen F-000001.",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "num": "2",
+      "nombre": "Qué ve cada recepción",
+      "reglas": "PER-013 · RF de agenda y llegada",
+      "casos": "CP-010, CP-013, CP-017, CP-019",
+      "aprobada": true,
+      "pasos": [
+        {
+          "entrada": "Recepción de Clínica A consulta los horarios de Clínica B para el jueves.",
+          "esperado": "Solo horarios libres; ningún dato de pacientes ni de citas ocupadas.",
+          "observado": "Campos que recibe: hora, hora_en_mi_clinica, profesional, profesional_nombre. Campos de pacientes: ninguno. Horas ocupadas de la Dra. Ruiz mostradas: ninguna.",
+          "ok": true
+        },
+        {
+          "entrada": "Recepción de Clínica A abre la agenda del jueves (la vista que sí tiene nombres de pacientes).",
+          "esperado": "Solo aparecen citas de su propia clínica, ninguna de Clínica B.",
+          "observado": "Citas que ve: 2, todas de Clínica A; Clínica B tiene 2 citas ese día y no aparece ninguna.",
+          "ok": true
+        },
+        {
+          "entrada": "Después del traslado, recepción de Clínica B abre su agenda del jueves.",
+          "esperado": "Ve la cita trasladada, marcada con la clínica de origen.",
+          "observado": "F-000005 en la agenda de B: sí; hora 11:00; origen: Clínica A.",
+          "ok": true
+        },
+        {
+          "entrada": "Recepción de Clínica B registra la llegada de la paciente.",
+          "esperado": "La cita pasa a Llegó.",
+          "observado": "Estado de F-000005: LLEGO.",
+          "ok": true
+        },
+        {
+          "entrada": "Recepción de Clínica A intenta registrar la llegada en la cita original (ya trasladada).",
+          "esperado": "No se permite (ERR-007).",
+          "observado": "ERR-007; F-000001 sigue TRASLADADA",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "num": "3",
+      "nombre": "Una sola llegada por cita en el reporte",
+      "reglas": "RN-010",
+      "casos": "CP-020",
+      "aprobada": true,
+      "pasos": [
+        {
+          "entrada": "Se trasladan tres citas a Clínica B.",
+          "esperado": "Tres citas trasladadas.",
+          "observado": "Citas de destino: F-000005, F-000006, F-000008.",
+          "ok": true
+        },
+        {
+          "entrada": "F-000005 pasa por Llegó, En atención y Finalizada; F-000006 solo llega; F-000008 no llega.",
+          "esperado": "Los estados cambian en ese orden.",
+          "observado": "F-000005: LLEGO → EN_ATENCION → FINALIZADA; F-000006: LLEGO; F-000008: PROGRAMADA.",
+          "ok": true
+        },
+        {
+          "entrada": "Coordinación consulta el reporte de la red.",
+          "esperado": "3 trasladadas y 2 con llegada (la cita que pasó por tres estados cuenta una sola vez).",
+          "observado": "Trasladadas: 3; con llegada: 2.",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}
